@@ -1,0 +1,136 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             x:Class="CurrencyConverter.MainPage"
+             Title="Конвертер валют">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+
+            <DatePicker Date="{Binding SelectedDate}"
+                MaximumDate="{x:Static sys:DateTime.Today}"
+                MinimumDate="01/01/2000"
+                Format="dd.MM.yyyy"/>
+            
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               HorizontalOptions="Center"/>
+
+            <Frame Padding="15" CornerRadius="10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Сумма для конвертации:" 
+                           FontSize="15"/>
+
+                    <Entry 
+                           Keyboard="Numeric"
+                           Text="{Binding Amount, StringFormat='{0:F2}'}"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame Padding="15" CornerRadius="30">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Из валюты:" 
+                           FontSize="15"/>
+
+                    <Picker ItemsSource="{Binding FilteredCurrencies}"
+                            SelectedItem="{Binding SelectedFromCurrency}"
+                            ItemDisplayBinding="{Binding CharCode}"/>
+
+                    <Label Text="{Binding SelectedFromCurrency.Name}">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" 
+                                       Binding="{Binding SelectedFromCurrency}" 
+                                       Value="{x:Null}">
+                                <Setter Property="IsVisible" Value="False"/>
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+
+                    <Label>
+                        <Label.Text>
+                            <MultiBinding StringFormat="Курс: {0:F2} за {1} ед.">
+                                <Binding Path="SelectedFromCurrency.Value"/>
+                                <Binding Path="SelectedFromCurrency.Nominal"/>
+                            </MultiBinding>
+                        </Label.Text>
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" 
+                                       Binding="{Binding SelectedFromCurrency}" 
+                                       Value="{x:Null}">
+                                <Setter Property="IsVisible" Value="False"/>
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="↕ Поменять местами"
+                    Clicked="OnSwapCurrenciesClicked"
+                    HorizontalOptions="Center"/>
+
+            <Frame Padding="15" CornerRadius="30">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="В валюту:" 
+                           FontSize="15"/>
+
+                    <Picker ItemsSource="{Binding FilteredCurrencies}"
+                            SelectedItem="{Binding SelectedToCurrency}"
+                            ItemDisplayBinding="{Binding CharCode}"/>
+
+                    <Label Text="{Binding SelectedToCurrency.Name}">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" 
+                                       Binding="{Binding SelectedToCurrency}" 
+                                       Value="{x:Null}">
+                                <Setter Property="IsVisible" Value="False"/>
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+
+                    <Label>
+                        <Label.Text>
+                            <MultiBinding StringFormat="Курс: {0:F2} за {1} ед.">
+                                <Binding Path="SelectedToCurrency.Value"/>
+                                <Binding Path="SelectedToCurrency.Nominal"/>
+                            </MultiBinding>
+                        </Label.Text>
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" 
+                                       Binding="{Binding SelectedToCurrency}" 
+                                       Value="{x:Null}">
+                                <Setter Property="IsVisible" Value="False"/>
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame Padding="20" CornerRadius="10" BackgroundColor="LightGray">
+                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Label Text="Результат:" 
+                           FontSize="15"/>
+
+                    <Label Text="{Binding ConvertedAmount, StringFormat='{0:F2}'}"
+                           FontSize="Large"
+                           FontAttributes="Bold"/>
+
+                    <Label Text="{Binding SelectedToCurrency.CharCode}">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" 
+                                       Binding="{Binding SelectedToCurrency}" 
+                                       Value="{x:Null}">
+                                <Setter Property="IsVisible" Value="False"/>
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                </VerticalStackLayout>
+            </Frame>
+            <Label Text="Показан курс за" 
+                    FontSize="15"/>
+            <Label Text="{Binding RealDate}" 
+                    FontSize="15"/>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
